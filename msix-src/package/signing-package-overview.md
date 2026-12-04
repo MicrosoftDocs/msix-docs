@@ -21,7 +21,7 @@ Choose a signing approach based on your scenario:
 | Scenario | Option | Cost |
 |---|---|---|
 | Development and local testing | Self-signed certificate | Free |
-| Production distribution (recommended) | [Azure Artifact Signing](/azure/trusted-signing/) (formerly Trusted Signing) | Basic: ~$10/month |
+| Production distribution (recommended) | [Azure Artifact Signing](/azure/artifact-signing/) (formerly Trusted Signing) | Basic: ~$10/month |
 | Production distribution (alternative) | OV code signing certificate from a CA | $300–500/year |
 | Microsoft Store distribution | Signed by the Store on submission | Free |
 
@@ -30,7 +30,7 @@ Choose a signing approach based on your scenario:
 >
 > - **Identity-based reputation**: Reputation is tied to your verified publisher identity rather than a specific certificate, so it accumulates across builds. However, like all non-Store distribution, new apps will still show SmartScreen warnings until sufficient download history builds — this typically takes several weeks. See [SmartScreen reputation for Windows app developers](/windows/apps/package-and-deploy/smartscreen-reputation).
 > - **Short-lived certs**: A new certificate is issued daily, and each certificate remains valid for about 3 days, enabling time-precise revocation if needed.
-> - **CI/CD ready**: Supports GitHub Actions (`azure/trusted-signing-action`) and Azure DevOps out of the box.
+> - **CI/CD ready**: Supports GitHub Actions (`azure/artifact-signing-action`) and Azure DevOps out of the box.
 >
 > **Eligibility for Public Trust certificates**: For current eligibility requirements, see [Prerequisites in the Artifact Signing quickstart](/azure/artifact-signing/quickstart#prerequisites).
 >
@@ -40,7 +40,7 @@ Choose a signing approach based on your scenario:
 > winget install -e --id Microsoft.Azure.ArtifactSigningClientTools
 > ```
 >
-> See [Set up SignTool with Artifact Signing](/azure/trusted-signing/how-to-signing-integrations#set-up-signtool-to-use-artifact-signing) for the complete setup.
+> See [Set up SignTool with Artifact Signing](/azure/artifact-signing/how-to-signing-integrations#set-up-signtool-to-use-artifact-signing) for the complete setup.
 >
 > **AzureSignTool** is a separate community tool for signing with certificates stored in Azure Key Vault. It does *not* support Artifact Signing — the two are distinct services. For Azure Key Vault-based signing in Visual Studio, see [Sign packages with Azure Key Vault](../desktop/sign-with-akv-cert.md).
 
@@ -61,7 +61,7 @@ The [WinApp CLI](/windows/apps/dev-tools/winapp-cli) provides convenient command
 |[Sign packages with Azure Key Vault](../desktop/sign-with-akv-cert.md)| How to sign packages using a certificate stored in Azure Key Vault from Visual Studio.|
 |[Sign an MSIX package with Device Guard signing](./signing-package-device-guard-signing.md)| How to sign your app with Device Guard signing.|
 |[Creating unsigned packages for testing](./unsigned-package.md)| How to create an unsigned MSIX package for testing.|
-|[Azure Artifact Signing](/azure/trusted-signing/)| Microsoft's managed signing service (formerly Trusted Signing) for production MSIX packages.|
+|[Azure Artifact Signing](/azure/artifact-signing/)| Microsoft's managed signing service (formerly Trusted Signing) for production MSIX packages.|
 
 ## Timestamping
 
