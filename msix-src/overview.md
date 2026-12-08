@@ -1,23 +1,20 @@
 ---
 title: What is MSIX?
 description: MSIX is the modern Windows app packaging format. Learn how it works, what it enables, and how to get started packaging your app.
-ms.date: 09/30/2026
+ms.date: 12/03/2026
 ms.topic: overview
 keywords: windows 11, windows 10, uwp, msix, package identity, winui 3, winapp cli
 ---
 
 # What is MSIX?
 
-MSIX is the modern Windows app packaging format. It gives any Windows app a reliable, clean install and uninstall, automatic updates, and access to Windows platform features that require a package identity.
+MSIX is the modern Windows app packaging format. For compatible Windows apps, it provides package-managed installation and removal, support for updates, and access to Windows platform features that require a package identity.
 
-**Package identity** is the key concept. When your app is packaged as MSIX, Windows assigns it an identity based on manifest information such as its name, publisher, version, architecture, and resource identifier. That identity is required for:
+**Package identity** is a key concept. An MSIX package declares the identity Windows uses to identify your app. Some Windows APIs and extension points require package identity. Check the requirements for your scenario in [Features that require package identity](/windows/apps/desktop/modernize/modernize-packaged-apps).
 
-- Windows platform APIs such as push notifications, background tasks, and live tiles
-- AI features that use on-device models through the Windows AI APIs
-- Store distribution and update channels
-- Enterprise management through Intune and Configuration Manager
+Choose packaging and distribution separately. Microsoft Store and enterprise management tools also support other installer formats; MSIX isn't a prerequisite for every distribution channel.
 
-If you're not sure whether to package your app or which packaging model to use, start with the [Packaging decision guide](/windows/apps/package-and-deploy/).
+If you're not sure whether to package your app or which packaging model to use, start with the [Packaging decision guide](/windows/apps/package-and-deploy/packaging/).
 
 ## Key features
 
@@ -31,18 +28,19 @@ If you're not sure whether to package your app or which packaging model to use, 
 
 | Goal | Start here |
 |---|---|
-| Package a new UWP app | [Create an MSIX package from Visual Studio](package/packaging-uwp-apps.md) |
-| Convert an existing installer to MSIX | [MSIX Packaging Tool](packaging-tool/tool-overview.md) |
-| Package and sign from the command line | [WinApp CLI](/windows/apps/dev-tools/winapp-cli) |
+| Find a packaging tool or service | [MSIX partners](partners.md) |
+| Package an app you maintain | [Build an MSIX package from source code](desktop/source-code-overview.md) |
+| Convert an existing installer to MSIX | [Choose a conversion tool or service](packaging-tool/create-an-msix-overview.md) |
+| Package and sign from the command line | [WinApp CLI (public preview)](/windows/apps/dev-tools/winapp-cli/) or [Windows SDK packaging tools](package/manual-packaging-root.md) |
 | Deliver updates without the Store | [App Installer](app-installer/app-installer-root.md) |
-| Decide between packaged and unpackaged | [Packaging decision guide](/windows/apps/package-and-deploy/) |
+| Decide between packaged and unpackaged | [Packaging decision guide](/windows/apps/package-and-deploy/packaging/) |
 | Understand package types | [MSIX package types](package/package-types.md) |
 | Deploy to enterprise devices | [Enterprise deployment overview](desktop/managing-your-msix-deployment-overview.md) |
 
 ## Highlights
 
-* **WinApp CLI.** The [WinApp CLI](/windows/apps/dev-tools/winapp-cli) provides command-line tools for the complete MSIX workflow: generating certificates, building packages, and signing without leaving the terminal.
-* **Package existing Windows apps.** Use the [MSIX Packaging Tool](./packaging-tool/tool-overview.md) to create an MSIX package for any Windows app without access to source code.
+* **Partner tools and services.** Explore [MSIX partners](partners.md) for package authoring, installer conversion, compatibility testing, and packaging services.
+* **Build integration.** [Build packages from application source or binaries](desktop/source-code-overview.md) using partner tools, Visual Studio, or command-line tools. [WinApp CLI](/windows/apps/dev-tools/winapp-cli/) is a public-preview option for command-line packaging and signing.
 * **Apply runtime fixes.** The [Package Support Framework](psf/package-support-framework-overview.md) lets you apply compatibility fixes to packaged apps without modifying the source code.
 * **Cross-platform SDK.** The open source [MSIX SDK](msix-sdk/sdk-overview.md) provides APIs to verify, validate, and unpack MSIX packages on any platform.
 

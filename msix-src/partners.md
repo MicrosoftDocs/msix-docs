@@ -1,186 +1,69 @@
 ---
 title: MSIX partners
-description: Provides links to additional documentation from our trusted partners on MSIX tooling and support.
-ms.date: 04/1/2020
+description: Find third-party tools and services for MSIX package authoring, conversion, testing, and deployment.
+ms.date: 12/03/2026
 ms.topic: article
-keywords: windows 10, uwp, msix
+keywords: windows 11, msix, packaging, partners
 ms.custom: RS5
 ---
 
 # MSIX partners
 
-The following partners provide additional tooling and support for MSIX development scenarios.
+Third-party providers offer tools and services to help you create, test, and deploy MSIX packages. Start with the category that matches your task. If you have an existing installer, see [Package a desktop app using third-party tools](desktop/desktop-to-uwp-third-party-installer.md) for a workflow and evaluation checklist.
 
-:::row:::
-    :::column:::
-        [![Access IT Automation logo](images/AccessItItAutomationLogoRebranded.png)](https://accessitautomation.com/products/access-capture/capture-packaging/)
-    :::column-end:::
+The following lists are not exhaustive or ranked. Product features, supported environments, licensing, and support terms vary by provider and edition. Follow each provider's documentation and confirm that its current offering meets your requirements before you purchase a tool or plan a migration.
 
-:::column:::
-    [![Advanced Installer logo](images/AdvancedInstaller_Logo.png)](https://www.advancedinstaller.com/desktop-bridge)
-:::column-end:::
+## Package authoring and build integration
 
-:::column:::
-    [![AppCure logo](images/AppCure-WB-fixed.png)](https://www.appcure.io/)
-:::column-end:::
+Use these tools when you maintain application binaries or an installer project and want to build MSIX packages as part of your release process.
 
-:::row-end:::
+| Product | Provider | MSIX scenario |
+|---|---|---|
+| [Advanced Installer](https://www.advancedinstaller.com/msix-packaging.html) | Caphyon | Create MSIX packages, convert existing installers, or generate MSI and MSIX builds from one project. |
+| [FireGiant MSIX Extension](https://docs.firegiant.com/heatwave/build-tools/msix/) | FireGiant | Build MSI and MSIX packages from WiX source code with HeatWave Build Tools. |
+| [InstallAware](https://www.installaware.com/) | InstallAware | Build MSIX packages alongside other installer formats. |
+| [InstallShield](https://www.revenera.com/install/products/installshield) | Revenera | Author MSIX packages or convert MSI installers, with build automation and Package Support Framework support. |
+| [Master Packager Dev](https://www.masterpackager.com/developer) | Master Packager | Build MSI and MSIX packages from application binaries and a JSON project in a command-line or CI/CD workflow. |
+| [RAD Studio](https://docwiki.embarcadero.com/RADStudio/Athens/en/Windows_MSIX_Support) | Embarcadero | Create MSIX packages for Windows applications from the IDE. |
 
-:::row:::
+For Microsoft build tools, see [Build an MSIX package from source code](desktop/source-code-overview.md).
 
+## Repackaging, compatibility, and testing
 
-:::column:::
- 	[![Apptimized logo](images/Apptimized_Logo.png)](https://apptimized.com/en/product/workspace/)  
-:::column-end:::
+Use these products to assess and convert existing applications, edit packages, or automate packaging and validation across an application portfolio.
 
-:::column:::
-    [![Camwood logo](images/Camwood_Logo_2.png)](https://camwood.com/application-services/)
-:::column-end:::
+Advanced Installer and InstallShield also support installer conversion. See [Package authoring and build integration](#package-authoring-and-build-integration) for those products.
 
-:::column:::
-    [![FireGiant logo](images/FireGiant_Logo.png)](https://www.firegiant.com/r/msix/)
-:::column-end:::
+| Product | Provider | MSIX scenario |
+|---|---|---|
+| [Access Capture](https://accessitautomation.com/products/access-capture/capture-packaging/) | Access IT Automation | Automate MSIX packaging from installers or application files, including signing and app attach image creation. |
+| [AdminStudio](https://www.flexera.com/products/adminstudio) | Flexera | Prepare and convert application packages, with MSIX editing and compatibility remediation tools. |
+| [appCURE Studio](https://appcure.io/appcure-studio/) | appCURE | Capture and convert applications to MSIX, edit packages, apply compatibility fixes, and test app attach images. |
+| [RayPack Studio](https://docs.raynet.de/raypack-studio/raypack/latest/user-guide/en/building__appinstaller_files.htm) | Raynet | Build and sign MSIX packages and create associated App Installer files. |
+| [WorkspaceDNA](https://www.workspacedna.com/platform) | WorkspaceDNA, formerly Rimo3 | Assess, convert, and test applications, including MSIX conversion and deployment preparation. |
 
-:::row-end:::
+## Packaging services
 
-:::row:::
+If you need a provider to perform packaging work rather than a tool to operate yourself, discuss MSIX requirements, test coverage, deliverables, and ongoing package maintenance with the provider.
 
+| Provider | MSIX scenario |
+|---|---|
+| [Camwood](https://camwood.com/application-packaging/) | Application assessment, MSIX packaging, quality review, user acceptance testing, and deployment services. |
+| [Readiness](https://applicationreadiness.com/) | Managed application packaging and testing services, including MSIX output. |
+| [Revacom (AppTimized)](https://revacom.com/) | Application packaging and lifecycle services, including MSIX among the supported packaging formats. |
 
-:::column:::
-    [![Flexera logo](images/Flexera_Logo.png)](https://www.flexera.com)
-:::column-end:::
+## Deployment and management
 
-:::column:::
-    [![InstallAware logo](images/installAware_logo.png)](https://www.installaware.com/msix.htm)    
-:::column-end:::
+Deployment tooling serves a different purpose from package creation. For example, [AppVentiX](https://appventix.com/) manages and delivers existing MSIX and App-V applications. Confirm separately whether a provider offers the package authoring or conversion services you need.
 
-:::column:::
-    [![Liquit logo](images/liquit_logo.png)](https://www.liquit.com/msix-readiness/)
-:::column-end:::
+For Microsoft deployment options, see [Manage your MSIX deployment](desktop/managing-your-msix-deployment-overview.md).
 
-:::row-end:::
+## Evaluate a provider
 
-:::row:::
+Before committing to a product or service:
 
-:::column:::
-    [![Master Packager logo](images/MP_logo.png)](https://www.masterpackager.com/)
-:::column-end:::
-
-:::column:::
-    [![PACE Suite logo](images/PACE-suite-logos.png)](https://pacesuite.com/convert-exe-to-msix/)
-:::column-end:::
-
-:::column:::
-    [![Raynet logo](images/RayPackStudio_Logo_offset.png)](https://raynet.de/en/msix/)
-:::column-end:::
-
-:::row-end:::
-
-:::row:::
-
-
-:::column:::
-    [![Readiness logo](images/readiness-logo-offset.png)](https://applicationreadiness.com/)
-:::column-end:::
-
-:::column:::
-    [![Revenera logo](images/Revenera_light.png)](https://community.flexera.com/t5/MSIX-Central/Get-Started-with-MSIX-and-InstallShield/ba-p/160126)
-:::column-end:::
-
-:::column:::
-    [![Rimo3 logo](images/Rimo3_Logo.png)](https://www.rimo3.com/)
-:::column-end:::
-
-:::column:::
-
-    
-:::column-end:::
-
-:::row-end:::
-
-:::row:::
-:::column:::
-
-[![App-V Scheduler logo](media/partners/app-v-scheduler-logo2.png)](https://appventix.com/)
-
-  
-  
-:::column-end:::
-
-:::row-end:::
-
-:::row:::
-
-<!--
-:::row:::
-    :::column:::
-
-    :::column:::
-        <br>
-    :::column-end:::
-        ![Access IT Automation logo](images/AccessITAutomationLogoTransp.png)<br>
-        [Learn more](http://info.accessitautomation.com/ty-evergreen-it-webinar-0)
-    :::column-end:::
-
-    :::column:::
-        ![Advanced Installer logo](images/AdvancedInstaller_Logo.png)<br>
-        [Learn more](https://www.advancedinstaller.com/desktop-bridge)
-    :::column-end:::
-    
-    :::column:::
-        ![appCure logo](images/AppCure-WB.png)<br>
-        [Learn more)](https://www.appcure.io/)
-    :::column-end:::
-:::row-end:::
-
-:::row:::
-    :::column:::
-        ![Camwood logo](images/Camwood_Logo_2.png)<br>
-        [Learn more](https://camwood.com/)
-    :::column-end:::
-
-    :::column:::
-        ![Cloudhouse logo](images/CloudHouse_Logo.png)<br>
-        [Learn more)](https://cloudhouse.com/)
-    :::column-end:::
-    
-    :::column:::
-        [!FireGiant logo](images/FireGiant_Logo.png)<br>
-        [Learn more](https://www.firegiant.com/r/msix/)
-    :::column-end:::
-:::row-end:::
-
-:::row:::
-    :::column:::
-        ![Flexera logo](images/Flexera_Logo.png)<br>
-        [Learn more](https://www.flexera.com/company/news/press-releases/Flexera-Launches-Support-for-Microsofts-MSIX.html)
-    :::column-end:::
-
-    :::column:::
-        ![installAware logo](images/installAware_logo.png)<br>
-        [Learn more](https://www.installaware.com/msix.htm)
-    :::column-end:::
-    
-    :::column:::
-        [!Pace logo](images/Pace_Logo.png)<br>
-        [Learn more](https://pacesuite.com/convert-exe-to-msix/)
-    :::column-end:::
-:::row-end:::
-
-:::row:::
-    :::column:::
-        ![Raynet logo](images/RayPackStudio_Logo_offset.png)<br>
-        [Learn more](https://raynet.de/en/msix/)
-    :::column-end:::
-
-    :::column:::
-        ![Rimo3 logo](images/Rimo3_Logo.png)<br>
-        [Learn more](https://www.rimo3.com/)
-    :::column-end:::
-:::row-end:::
--->
-
-
-
-
-
+- Confirm explicit **MSIX** support. MSI, APPX, Intune Win32 (`.intunewin`), and MSIX are not interchangeable formats.
+- Check support for your target Windows releases, processor architectures, application dependencies, and deployment environment.
+- Confirm which edition includes the required conversion, Package Support Framework, signing, automation, and testing features.
+- Agree how signing keys are protected, where application files and test data are processed, and who maintains packages after delivery.
+- Pilot representative applications and validate installation, updates, runtime behavior, and removal on your target devices.

@@ -110,7 +110,7 @@
       items:
         - name: Overview
           href: partners.md
-        - name: Package a desktop app using third-party installers
+        - name: Package a desktop app using third-party tools
           href: desktop/desktop-to-uwp-third-party-installer.md
     - name: Set up your environment
       items: 

@@ -1,53 +1,47 @@
 ---
-title: Create an MSIX from an existing installer
-description: Learn about the MSIX app packaging format and, how to prepare and migrate your applications to MSIX.
-ms.date: 01/27/2020
+title: Create an MSIX package from an existing installer
+description: Choose a tool or packaging service to convert an existing desktop installer to MSIX, then plan compatibility, signing, testing, and deployment.
+ms.date: 12/03/2026
 ms.topic: concept-article
 keywords: msix
 ---
 
-# Overview
+# Create an MSIX package from an existing installer
 
-MSIX is the latest app packaging format from Microsoft that provides a cleaner and more reliable experience for app installation. To learn more about MSIX as a packaging format and all of its benefits, check out the MSIX Overview documentation. 
+If you have a desktop application installer but don't maintain the source code, you can use a packaging tool or service to create an MSIX package. Start by choosing an approach that fits your application, target devices, and support requirements.
 
-There are several paths when it comes to migrating your applications to MSIX, depending on what state they are in. This section of documentation will help you if you have existing installers that are either no longer in development, or you don't own the source code. If you do own the source code, check out these docs on [how to generate an MSIX from source code](../desktop/source-code-overview.md).
+If you maintain the application, prefer [building MSIX from source code or application binaries](../desktop/source-code-overview.md) as part of your release process rather than capturing the installer for each release.
 
-This section of documentation will show you how to set up your conversion environment, how to acquire and set up the MSIX Packaging Tool to set yourself up for success, and how to use the MSIX Packaging Tool to take any installer you have and convert it to MSIX. Once you've got an MSIX, we've also got information on how to fix runtime issues using the Package Support Framework.
+## Choose a tool or service
 
- ## How to move your existing installers to MSIX
+Start with [MSIX partners](../partners.md) to evaluate products and services for conversion, compatibility fixes, testing, and automation.
 
- When preparing to convert you application to MSIX, we recommend going through the following process to ensure that you get a clean MSIX package that is ready to be deployed. Before starting any of these steps, you may want to first [evaluate your installer](know-your-installer.md) to ensure it will be supported in MSIX format.
+| Requirement | Start here |
+|---|---|
+| Convert an existing installer or automate packaging across an application portfolio. | [Repackaging, compatibility, and testing tools](../partners.md#repackaging-compatibility-and-testing) |
+| Have a provider package and test applications for you. | [Packaging services](../partners.md#packaging-services) |
+| Understand the third-party packaging workflow. | [Package a desktop app using third-party tools](../desktop/desktop-to-uwp-third-party-installer.md) |
+| Continue a workflow that uses the Microsoft MSIX Packaging Tool. | [MSIX Packaging Tool reference and tutorials](tool-overview.md) |
 
- ### Prepare your environment
- There are several ways to set up your environment for conversion. Start with the best practices for our recommendations.
+Product capabilities and licensing differ. Confirm that your selected offering supports the MSIX features and target environments you need. Don't assume that MSI packaging or application deployment support includes MSIX conversion.
 
- - [Best practices for setting up a conversion environment](prepare-your-environment.md)
- - [How to get a Quick Create VM](Quick-Create-VM.md)
- - [Setting up your machine for remote conversions](remote-conversion-setup.md)
- - [Using the MSIX Packaging Tool in a disconnected environment](disconnected-environment.md)
+## Plan the conversion
 
- ### Set up your conversion tool and settings
+1. **Assess compatibility.** [Evaluate the installer](know-your-installer.md) and review [MSIX requirements](../desktop/desktop-to-uwp-prepare.md). Identify dependencies and installation actions that need to be represented in the package manifest or handled separately.
+1. **Prepare an isolated environment.** Follow the packaging provider's guidance to avoid capturing unrelated changes. See [Prepare your environment for conversion](prepare-your-environment.md) for considerations when using the MSIX Packaging Tool.
+1. **Create and review the package.** Check the package identity, publisher, entry points, dependencies, and capabilities. If needed, use the [Package Support Framework](../psf/package-support-framework-overview.md) to address supported runtime compatibility issues.
+1. **Sign and establish trust.** Follow the [MSIX signing guide](../package/sign-msix-package-guide.md). Keep test certificates separate from production signing.
+1. **Validate and deploy.** [Test application behavior](../desktop/desktop-to-uwp-debug.md), updates, and uninstall on representative devices before choosing a [deployment method](../desktop/managing-your-msix-deployment-overview.md).
 
- - [MSIX Packaging Tool Overview](tool-overview.md)
- - [Best Practices for the MSIX Packaging Tool](tool-best-practices.md)
- - [Known issues and troubleshooting tips for the MSIX Packaging Tool](tool-known-issues.md)
- - [Duplicate MSIX Packaging Tool settings across devices](duplicate-tool-settings-across-devices.md)
- - [MSIX Packaging Tool Insider Program](insider-program.md)
- - [Release notes for the MSIX Packaging Tool](release-notes/history.md)
+Conversion is not a guarantee of application compatibility. Validate the application's runtime behavior and required integrations, not just whether a tool can produce an MSIX file.
 
- ### Using the MSIX Packaging tool
+## Existing MSIX Packaging Tool workflows
 
- - [Create an MSIX package from a desktop installer (msi, exe, ClickOnce, or App-V)](create-app-package.md)
- - [Conversion with the command line](package-conversion-command-line.md)
- - [Support for desktop installers that require device restarts](support-restart.md)
- - [Convert an installer that includes services](convert-an-installer-with-services.md)
- - [Modify a package using Package Editor](package-editor.md)
- - [Edit icons and assets using the MSIX Packaging Tool](edit-icons-and-assets.md)
+The tool-specific instructions remain available:
 
- ### Applying runtime fixes with the Packaging Support Framework
-
- - [Package Support Framework Overview](../psf/package-support-framework-overview.md)
- - [Fix issues that prevent your desktop application from running in an MSIX container](../psf/package-support-framework.md)
- - [Run scripts with the Package Support Framework](../psf/run-scripts-with-package-support-framework.md)
-
- Once you've got your MSIX package, you will be ready to move on to testing and validation of your application. 
+- [MSIX Packaging Tool overview and installation](tool-overview.md)
+- [Prepare your conversion environment](prepare-your-environment.md)
+- [Create a package from a desktop installer](create-app-package.md)
+- [Convert from the command line](package-conversion-command-line.md)
+- [Known issues and troubleshooting](tool-known-issues.md)
+- [Release notes](release-notes/history.md)

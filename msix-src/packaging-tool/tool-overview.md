@@ -1,7 +1,7 @@
 ---
 title: MSIX Packaging Tool Overview
 description: This article introduces the MSIX Packaging Tool, which enables you to repackage your existing Windows desktop applications to the MSIX format.
-ms.date: 04/28/2021
+ms.date: 12/03/2026
 ms.topic: concept-article
 keywords: windows 10, uwp, msix
 ms.custom: "RS5, seodec18"
@@ -9,24 +9,22 @@ ms.custom: "RS5, seodec18"
 
 # MSIX Packaging Tool 
 
-<div class="nextstepaction"><p><a class="x-hidden-focus" href="https://www.microsoft.com/p/msix-packaging-tool/9n5lw3jbcxkf" data-linktype="external">Get MSIX Packaging Tool</a></p></div>
+The MSIX Packaging Tool provides an interactive UI and command-line interface for converting existing desktop installers to MSIX without application source code. This article covers workflows that use this tool.
 
-The MSIX Packaging Tool enables you to repackage your existing desktop applications to the MSIX format. It offers both an interactive UI and a command line for conversions, and gives you the ability to convert an application without having the source code. We want to enable IT Pros to convert their existing assets to MSIX, to give them a better way to do packaging and app management.
-
-MSIX Packaging Tool is now available from the Microsoft Store. You can run your desktop installers through this tool and obtain an MSIX package that you can install on your machine.
-
-If you are interested in being an MSIX Packaging Tool insider, click [here](insider-program.md) for more details.
+If you're choosing a packaging solution, start with [MSIX partners](../partners.md) to compare tools and services for your scenario. If you maintain the application, see [Build an MSIX package from source code](../desktop/source-code-overview.md) for build-integrated options instead of capturing an installer for each release.
 
 ## Prerequisites
 
 - Windows 10, version 1809 (or later)
-- Participation in the Windows Insider Program (if you're using an Insider build)
+- For preview tool builds only, enrollment in the [MSIX Packaging Tool Insider Program](insider-program.md)
 - A valid Microsoft account (MSA) alias to access the app from the Microsoft Store 
 - Administrator privileges on your PC to run the tool
  
  ## Install
  
-To install the MSIX Packaging Tool from the Microsoft Store, go [here](https://www.microsoft.com/p/msix-packaging-tool/9n5lw3jbcxkf), making sure you are logged in with the MSA that is used for your Windows Insider Program. Next, go to the product description page and click the Install icon to begin the installation.
+For an existing MSIX Packaging Tool workflow, install the tool from its [Microsoft Store listing](https://www.microsoft.com/p/msix-packaging-tool/9n5lw3jbcxkf).
+
+For preview tool builds, follow the [MSIX Packaging Tool Insider Program installation instructions](insider-program.md#install) and sign in to the Store with the Microsoft account enrolled in that program. Windows Insider enrollment doesn't enroll you in this tool-specific program.
 
 MSIX Packaging Tool can be installed from WinGet command-line tool using the command -
 ```
@@ -38,19 +36,16 @@ MSIX Packaging tool can also be directly downloaded for offline use:
 - [Download 1.2024.405.0 MSIX Packaging Tool](https://download.microsoft.com/download/e/2/e/e2e923b2-7a3a-4730-969d-ab37001fbb5e/MSIXPackagingtoolv1.2024.405.0.msixbundle)  
 You can learn more about using the MSIX Packaging Tool in a [disconnected environment here](/windows/msix/packaging-tool/disconnected-environment).
 
-After you have the offline version of the application, you can use [PowerShell](/powershell/module/dism/add-appxprovisionedpackage?view=win10-ps?preserve-view=true) to add the app package and license to your machine. 
+After you have the offline version of the application, you can use [Add-AppxProvisionedPackage](/powershell/module/dism/add-appxprovisionedpackage) to add the app package and license to your machine.
 
 ### Example of offline installation
 ```
 PS C:\> Add-AppxProvisionedPackage -Path C:\offline -PackagePath C:\MSIX\MyPackage.msix -LicensePath C:\MSIX\MyLicense.xml
 ```
 
-## Latest public release - Version 1.2024.405.0
+## Release information
 
-- Enhanced PSF Support for Process, Dynamic Library, Environment Variable and Middleware Fixups
-- Improved guideline support for utilizing PSF Fixup feature in the tool
-
-You can find the full history of MSIX Packaging Tool release notes [here](release-notes/history.md).
+The offline download above is for version 1.2024.405.0, not a version-independent download. See the [release notes](release-notes/history.md) for documented changes and check the Microsoft Store listing for the available version.
 
  ## Tasks
  
