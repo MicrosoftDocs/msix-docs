@@ -1,46 +1,45 @@
 ---
-description: Learn how to build an MSIX package from source code in your build environment instead of generating an installer.
-title: Building an MSIX package from your code overview
+description: Choose a build workflow for creating MSIX packages from application source code or binaries, using partner tools, Visual Studio, or command-line tools.
+title: Build an MSIX package from source code
 author: Huios
-ms.date: 02/03/2020
+ms.date: 12/03/2026
 ms.topic: concept-article
-keywords: windows 10, uwp
+keywords: windows 11, msix, winui, packaging
 ms.custom: RS5
 ---
 
+# Build an MSIX package from source code
 
-# Building an MSIX package from your code 
+If you maintain a Windows application, generate its MSIX package as part of the build and release process. Package the application binaries directly instead of generating an installer and capturing its installation for every release.
 
-If your desktop application is in active development we recommend building an MSIX package in your build environment instead of generating an installer and running it through the MSIX Packaging Tool. In Visual Studio 2017 version 15.5 and later (including Visual Studio 2019) you can use the Windows Application Packaging Project to generate an MSIX for your application. If you're not developing in Visual Studio there are MSIX command line tools you can integrate into your build system to package your application binaries as MSIX.
+If you're still choosing a packaging model, start with the [Windows app packaging overview](/windows/apps/package-and-deploy/packaging/). MSIX packaging doesn't require moving an existing desktop application's UI to UWP.
 
-If you're developing a UWP application, Visual Studio will default to MSIX as the packaging format for your application.
+## Choose a build workflow
 
-|Topic| Description |
-|:---|:---|
-|[What to know before packaging your desktop app](before-packaging-overview.md)| Background on MSIX requirements and packaged desktop app runtime behavior. This is useful to know before building an MSIX package for your desktop application. If you're building a UWP app you can skip this section. | 
-|[Packaging your desktop or UWP app in Visual Studio](vs-package-overview.md)| This section discusses how to package your desktop (Windows Forms, WPF, Win32 etc.) or UWP app as an MSIX in Visual Studio.|
-|[CI/CD Pipelines for MSIX Builds and Deployments](azure-dev-ops.md)| This section discusses how to automate your build and deployment workflows using CI/CD pipelines in Azure DevOps.|
-|[Packaging from the command line](../package/manual-packaging-root.md)| This section discusses how to package your app as an MSIX using command line tools.|
-|[Extending your MSIX application](extend-overview.md)| This section discusses how you can to extend your application using extensions and optional packages.|
+| Your project or workflow | Start here |
+|---|---|
+| You want to use an installer authoring product or integrate packaging into an existing build system. | Evaluate [MSIX partner authoring and build tools](../partners.md#package-authoring-and-build-integration). Check support for your project format, required package features, and build-agent licensing. |
+| You have a WinUI app that uses the Windows App SDK. | Use [single-project MSIX](/windows/apps/windows-app-sdk/single-project-msix) when it meets your application's requirements. |
+| You have a WPF, Windows Forms, or other desktop application in Visual Studio. | [Set up a Windows Application Packaging Project](desktop-to-uwp-packaging-dot-net.md). |
+| You want a framework-independent command-line workflow. | Evaluate [WinApp CLI (public preview)](/windows/apps/dev-tools/winapp-cli/), or use the [Windows SDK packaging tools](../package/manual-packaging-root.md) in your build scripts. WinApp CLI packages application output; it isn't a replacement for capturing an existing installer's changes. |
+| You maintain a UWP app. | [Package the app in Visual Studio](../package/packaging-uwp-apps.md). |
+| You only have an existing installer. | [Create an MSIX package from an existing installer](../packaging-tool/create-an-msix-overview.md). |
 
-## Add modern Windows 10 experiences
+## Prepare, package, and validate
 
-After you create an MSIX package for your desktop app, you can use UWP APIs, package extensions, and UWP components to light up modern and engaging Windows 10 experiences such as live tiles and notifications.
+1. Review [what to know before packaging a desktop app](before-packaging-overview.md), including dependencies and packaged runtime behavior.
+1. Define the manifest, package identity, publisher, version, architectures, and capabilities. Keep identity and publisher values consistent when producing updates.
+1. Generate the package with your selected build tools. Keep packaging configuration in source control alongside the application.
+1. Choose a [signing and certificate trust strategy](../package/sign-msix-package-guide.md) that matches your distribution channel. Use development certificates only for testing.
+1. [Run, debug, and test](desktop-to-uwp-debug.md) the package on representative target devices. Include installation, application workflows, updates from an earlier version, and uninstall.
+1. Automate the process in your build pipeline. For an Azure DevOps example, see [CI/CD pipelines for MSIX builds and deployments](azure-dev-ops.md).
 
-### Enhance with UWP APIs
+## Integrate with Windows
 
-Once you've packaged your app, you can light it up with features such as live tiles, and push notifications. Some of these capabilities can significantly improve the engagement level of your application and they cost you very little time to add. Some enhancements require a bit more code.
+Package identity enables Windows features that require an application identity. Check the requirements of each API or extension instead of assuming that packaging changes the application's framework or grants every capability.
 
-See [Use UWP APIs in desktop applications](/windows/apps/desktop/modernize/desktop-to-uwp-enhance).
+- [Features that require package identity](/windows/apps/desktop/modernize/modernize-packaged-apps)
+- [Integrate a desktop application with package extensions](/windows/apps/desktop/modernize/desktop-to-uwp-extensions)
+- [Extend an MSIX application](extend-overview.md)
 
-### Integrate with package extensions
-
-If your application needs to integrate with the system (For example: establish firewall rules), describe those things in the package manifest of your application and the system will do the rest. For most of these tasks, you won't have to write any code at all. With a bit of XML in the manifest, you can do things like start a process when the user logs on, integrate your application into File Explorer, and add your application a list of print targets that appear in other apps.
-
-See [Integrate your desktop application with package extensions](/windows/apps/desktop/modernize/desktop-to-uwp-extensions).
-
-### Extend with UWP components
-
-Some Windows 10 experiences (For example: a touch-enabled UI page) must run inside of an AppContainer. In general, you should first determine whether you can add your experience by [enhancing](/windows/apps/desktop/modernize/desktop-to-uwp-enhance) your existing desktop application with UWP APIs. If you have to use a UWP component, to achieve the experience, then you can add a UWP project to your solution and use app services to communicate between your desktop application and the UWP component.
-
-See [Extend your desktop application with UWP components](/windows/apps/desktop/modernize/desktop-to-uwp-extend).
+When the package is ready, choose how to [distribute and manage it](managing-your-msix-deployment-overview.md).

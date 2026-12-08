@@ -5,7 +5,7 @@ metadata:
   title: MSIX documentation
   description: MSIX is a packaging format for Windows apps that is built to be safe and reliable. It is based on a combination of .msi, .appx, App-V and ClickOnce installation technologies. 
   ms.topic: hub-page
-  ms.date: 04/10/2026
+  ms.date: 12/03/2026
   keywords: windows 10, uwp, MSIX
   ms.localizationpriority: medium
   ms.custom: "RS5, seodec18"
@@ -19,9 +19,9 @@ highlightedContent:
    - title: MSIX containerization overview
      itemType: concept
      url: msix-containerization-overview.md
-   - title: Get the MSIX Packaging Tool
-     itemType: download
-     url: https://www.microsoft.com/p/msix-packaging-tool/9n5lw3jbcxkf
+   - title: Find an MSIX packaging partner
+     itemType: get-started
+     url: partners.md
    - title: MSIX resources and videos
      itemType: video
      url: resources.md
@@ -36,13 +36,13 @@ additionalContent:
       summary: Recent improvements to the MSIX and Windows App SDK ecosystem.
       items:
         - title: Packaging decision guide
-          summary: Not sure which packaging model is right for your app? This new guide walks you through the decision — packaged, unpackaged, or packaging with external location.
+          summary: Compare packaged, unpackaged, and packaging with external location models for your app.
           url: /windows/apps/package-and-deploy/packaging/
-        - title: WinApp CLI
-          summary: The new WinApp command-line tool streamlines common MSIX packaging and signing workflows, including generating self-signed certificates and building packages from source.
-          url: /windows/apps/dev-tools/winapp-cli
-        - title: Windows App SDK 1.8 — MSIX improvements
-          summary: SDK 1.8 includes MSIX BuildTools refactoring and packaging improvements. See the stable channel release notes for details.
+        - title: WinApp CLI (public preview)
+          summary: Evaluate command-line MSIX packaging and signing for applications you build.
+          url: /windows/apps/dev-tools/winapp-cli/
+        - title: Windows App SDK release notes
+          summary: Review current stable-channel releases, including packaging changes and known issues.
           url: /windows/apps/windows-app-sdk/stable-channel
 
     # Section
@@ -54,7 +54,7 @@ additionalContent:
           url: customer-journey.md
         # Card
         - title: Create MSIX packages from existing installers
-          summary: The MSIX Packaging Tool enables you to update existing desktop application packages to the MSIX format.
+          summary: Choose a partner tool or packaging service, assess compatibility, and plan conversion, signing, and testing.
           url: packaging-tool/create-an-msix-overview.md
         # Card
         - title: Create MSIX packages from source code
@@ -80,23 +80,21 @@ additionalContent:
         #Card
         - title: Get started
           links:
-            - text: Create an MSIX package from an existing installer
+            - text: Find an MSIX packaging partner
+              url: partners.md
+            - text: Choose how to convert an existing installer
               url: packaging-tool/create-an-msix-overview.md
-            - text: Prepare your environment for conversion
-              url: packaging-tool/prepare-your-environment.md
-            - text: MSIX packaging environment on Hyper-V Quick Create
-              url: packaging-tool/quick-create-vm.md
-            - text: Setup instructions for remote machine conversions
-              url: packaging-tool/remote-conversion-setup.md
+            - text: Package with third-party tools
+              url: desktop/desktop-to-uwp-third-party-installer.md
         # Card
         - title: Package
           links:
-            - text: MSIX Packaging Tool overview
+            - text: Evaluate repackaging and testing tools
+              url: partners.md#repackaging-compatibility-and-testing
+            - text: Existing MSIX Packaging Tool workflows
               url: packaging-tool/tool-overview.md
             - text: Modify an MSIX package
               url: packaging-tool/package-editor.md
-            - text: Best practices for MSIX package tool
-              url: packaging-tool/tool-best-practices.md
             - text: Sign an MSIX package
               url: package/sign-app-package-using-signtool.md
         # Card
@@ -140,8 +138,10 @@ additionalContent:
         # Card
         - title: Get started
           links:
-            - text: Package your desktop or UWP apps from source code
+            - text: Choose a build and packaging workflow
               url: desktop/source-code-overview.md
+            - text: Evaluate partner authoring and build tools
+              url: partners.md#package-authoring-and-build-integration
             - text: Prepare to package a desktop app
               url: desktop/desktop-to-uwp-prepare.md
             - text: Understanding how packaged desktop apps run on Windows
